@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Hao – Marketing Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1b2a3b;
+      --gold: #c9a84c;
+      --light: #f7f8fa;
+      --border: #e5e8ec;
+      --text: #333;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f4f0;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 56px 40px 48px;
+      text-align: center;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .hero-title {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      margin-top: 18px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 14px;
+      color: #a0b0c0;
+      line-height: 1.75;
+    }
+
+    .hero-contact {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #c0c8d0;
+    }
+
+    .hero-contact span { margin: 0 12px; }
+
+    /* ── SECTION ── */
+    .section {
+      max-width: 1100px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 24px;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 180px;
+      background: #fff;
+      border-top: 3px solid var(--gold);
+      padding: 20px 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #888;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* ── WEBSITE DESIGN ── */
+    .design-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .design-card {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .design-card img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .design-card img:hover { opacity: 0.92; }
+
+    .design-card .card-label {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── VIDEO ── */
+    .video-wrap {
+      background: #000;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .video-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+    }
+
+    /* ── GA4 ── */
+    .ga4-wrap {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .ga4-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    .ga4-caption {
+      padding: 14px 18px;
+      font-size: 12px;
+      color: #555;
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      line-height: 1.6;
+    }
+
+    /* ── PDF GRID ── */
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pdf-card {
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .pdf-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+      transform: translateY(-2px);
+    }
+
+    .pdf-preview {
+      height: 140px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-icon {
+      font-size: 48px;
+      opacity: 0.7;
+    }
+
+    .pdf-info {
+      padding: 14px 16px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .pdf-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .pdf-sub {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .pdf-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 4px;
+      box-shadow: 0 16px 64px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.8;
+    }
+
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #a0b0c0;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 12px;
+      margin-top: 64px;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 700px) {
+      .hero-name { font-size: 32px; }
+      .design-row { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-name">Bill Hao</div>
+  <div class="hero-title">Marketing Portfolio &nbsp;·&nbsp; Brand, Digital &amp; Content</div>
+  <p class="hero-desc">A full-stack marketing professional with hands-on experience across digital advertising, content production, brand strategy, and campaign execution. This portfolio showcases selected works relevant to the kitchen, home fitting, and interior design space.</p>
+  <div class="hero-contact">
+    <span>📍 Keysborough, VIC</span>
+    <span>📞 0433 251 386</span>
+    <span>✉ hoho412@gmail.com</span>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-bar" style="margin-top:40px;">
+  <div class="stat-card">
+    <div class="stat-number">$80K–100K</div>
+    <div class="stat-label">Monthly Ad Budget Managed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">3+ Yrs</div>
+    <div class="stat-label">Sole Marketing Resource</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">Social Platforms Managed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">End-to-End</div>
+    <div class="stat-label">Strategy → Execution → Reporting</div>
+  </div>
+</div>
+
+<!-- ── SECTION: PHOTOGRAPHY & VISUAL CONTENT ── -->
+<div class="section">
+  <div class="section-label">Visual Content Production</div>
+  <div class="section-header">
+    <h2>Photography &amp; Product Imagery</h2>
+    <div class="line"></div>
+  </div>
+  <p style="margin-bottom:20px; color:#555; font-size:13px;">Product and lifestyle photography produced for marketing campaigns, social media, and digital advertising — demonstrating a strong eye for composition, lighting, and brand-aligned visual storytelling relevant to premium home and kitchen environments.</p>
+  <div class="photo-grid">
+    <img src="assets/RelevantKitchen1.webp" alt="Kitchen Visual 1" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen2.jpg"  alt="Kitchen Visual 2" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen3.webp" alt="Kitchen Visual 3" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen4.webp" alt="Kitchen Visual 4" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen5.webp" alt="Kitchen Visual 5" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen6.webp" alt="Kitchen Visual 6" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen7.webp" alt="Kitchen Visual 7" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen8.webp" alt="Kitchen Visual 8" onclick="openLightbox(this.src)" />
+    <img src="assets/RelevantKitchen9.webp" alt="Kitchen Visual 9" onclick="openLightbox(this.src)" />
+  </div>
+</div>
+
+<!-- ── SECTION: WEBSITE DESIGN ── -->
+<div class="section">
+  <div class="section-label">Web &amp; Digital Design</div>
+  <div class="section-header">
+    <h2>Website Design</h2>
+    <div class="line"></div>
+  </div>
+  <p style="margin-bottom:20px; color:#555; font-size:13px;">Designed and managed the full brand website — including desktop and mobile-responsive layouts, product listings, and ongoing content updates to support SEO and lead generation.</p>
+  <div class="design-row">
+    <div class="design-card">
+      <img src="assets/Websitedesign.webp" alt="Desktop Website Design" onclick="openLightbox(this.src)" />
+      <div class="card-label">Desktop Version</div>
+    </div>
+    <div class="design-card">
+      <img src="assets/WebsitedesignMobile.png" alt="Mobile Website Design" onclick="openLightbox(this.src)" />
+      <div class="card-label">Mobile Version</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION: VIDEO ── -->
+<div class="section">
+  <div class="section-label">Video Production</div>
+  <div class="section-header">
+    <h2>Video Content Sample</h2>
+    <div class="line"></div>
+  </div>
+  <p style="margin-bottom:20px; color:#555; font-size:13px;">Independently shot, directed, and edited video content for social media campaigns and digital advertising — covering product showcases, lifestyle storytelling, and brand awareness.</p>
+  <div class="video-wrap">
+    <video controls preload="metadata">
+      <source src="assets/videosample.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<!-- ── SECTION: GA4 ── -->
+<div class="section">
+  <div class="section-label">Data &amp; Analytics</div>
+  <div class="section-header">
+    <h2>GA4 Traffic Performance</h2>
+    <div class="line"></div>
+  </div>
+  <p style="margin-bottom:20px; color:#555; font-size:13px;">3-year organic and paid traffic trend tracked via Google Analytics 4 — demonstrating consistent growth driven by SEO optimisation, content strategy, and targeted advertising campaigns.</p>
+  <div class="ga4-wrap">
+    <img src="assets/GA4Traffic3yearstrend.png" alt="GA4 3-Year Traffic Trend" onclick="openLightbox(this.src)" style="cursor:pointer;" />
+    <div class="ga4-caption">Google Analytics 4 — 3-Year Traffic Trend &nbsp;|&nbsp; Organic search, paid media, and direct traffic channels tracked across the full campaign period. Data reflects sustained growth achieved through integrated SEO and digital advertising strategy.</div>
+  </div>
+</div>
+
+<!-- ── SECTION: PRINT COLLATERAL ── -->
+<div class="section">
+  <div class="section-label">Print &amp; Brand Collateral</div>
+  <div class="section-header">
+    <h2>Brochures, Flyers &amp; Print Materials</h2>
+    <div class="line"></div>
+  </div>
+  <p style="margin-bottom:20px; color:#555; font-size:13px;">Designed and produced a full suite of print marketing materials — including product booklets, brochures, promotional flyers, and presentation folders — for trade shows, expos, and client-facing use.</p>
+  <div class="pdf-grid">
+    <a class="pdf-card" href="assets/BookletSunchaser.pdf" target="_blank">
+      <div class="pdf-preview">
+        <div class="pdf-icon">📄</div>
+      </div>
+      <div class="pdf-info">
+        <div class="pdf-title">Product Booklet</div>
+        <div class="pdf-sub">Sunchaser Series — Full product specification booklet designed for trade show and retail distribution.</div>
+        <span class="pdf-btn">View PDF</span>
+      </div>
+    </a>
+    <a class="pdf-card" href="assets/Brochures.pdf" target="_blank">
+      <div class="pdf-preview">
+        <div class="pdf-icon">📄</div>
+      </div>
+      <div class="pdf-info">
+        <div class="pdf-title">Brand Brochure</div>
+        <div class="pdf-sub">Multi-page brand brochure covering product range, features, and brand positioning.</div>
+        <span class="pdf-btn">View PDF</span>
+      </div>
+    </a>
+    <a class="pdf-card" href="assets/Flyer.pdf" target="_blank">
+      <div class="pdf-preview">
+        <div class="pdf-icon">📄</div>
+      </div>
+      <div class="pdf-info">
+        <div class="pdf-title">Promotional Flyer</div>
+        <div class="pdf-sub">Campaign flyer designed for event promotions and in-store distribution.</div>
+        <span class="pdf-btn">View PDF</span>
+      </div>
+    </a>
+    <a class="pdf-card" href="assets/PresentationFolder.pdf" target="_blank">
+      <div class="pdf-preview">
+        <div class="pdf-icon">📄</div>
+      </div>
+      <div class="pdf-info">
+        <div class="pdf-title">Presentation Folder</div>
+        <div class="pdf-sub">Professional presentation folder used for trade show and client-facing brand communications.</div>
+        <span class="pdf-btn">View PDF</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>Bill Hao</strong> &nbsp;·&nbsp; Marketing Portfolio &nbsp;·&nbsp; 0433 251 386 &nbsp;·&nbsp; hoho412@gmail.com<br />
+  <span style="font-size:11px; opacity:0.6; margin-top:6px; display:block;">All works produced independently as sole marketing resource. Available for interview upon request.</span>
+</footer>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">×</div>
+  <img id="lightbox-img" src="" alt="Preview" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>
